@@ -1,0 +1,14 @@
+{
+  "name": "kodnest-careers-monorepo",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "turbo run dev --parallel",
+    "build": "turbo run build --parallel",
+    "lint": "turbo run lint --parallel",
+    "test": "turbo run test --parallel"
+  },
+  "devDependencies": {
+    "turbo": "^2.0.0"
+  }
+}
