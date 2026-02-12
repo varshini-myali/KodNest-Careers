@@ -1,37 +1,55 @@
-KodNest Careers Monorepo (Scaffold)
-===================================
+# KodNest Careers
 
-This repository is a local-first, modular monolith + worker architecture for KodNest Careers.
+Modular monolith + worker architecture for the KodNest Careers platform.
 
-Getting Started (Local, WIP)
-----------------------------
+## Quick Local Setup
 
-1. Install core tooling:
-   - pnpm
-   - Docker and Docker Compose
+### Prerequisites
 
-2. Install dependencies (once packages are defined):
-   - `pnpm install`
+- Node.js >= 20
+- pnpm 9+
+- Docker & Docker Compose
 
-3. Start local infrastructure (Postgres, Redis, Mailpit):
-   - `docker compose -f docker-compose.local.yml up -d`
+### Steps
 
-4. Run apps (after implementation is added):
-   - `pnpm dev`
+1. Clone and install dependencies:
+   ```bash
+   pnpm install
+   ```
 
-Structure Overview
-------------------
+2. Start local infrastructure (Postgres, Redis, Mailpit):
+   ```bash
+   pnpm docker:up
+   ```
 
-- `apps/web` – Next.js web app (auth, dashboard, APIs).
-- `apps/worker` – Background worker for queues, jobs, schedulers.
-- `packages/db` – Database client, schema, repositories.
-- `packages/modules` – Domain modules (auth-profile, job-tracker, readiness, resume, notifications, analytics).
-- `packages/ai-gateway` – AI provider routing and prompt handling.
-- `packages/events` – Event types, outbox, publishers.
-- `packages/shared` – Shared types, errors, logger, utils, validators.
-- `packages/config` – Environment, feature flags, security helpers.
-- `infra` – Docker and local infra scripts.
-- `docs` – PRDs, architecture, runbooks, testing.
+3. Copy environment:
+   ```bash
+   cp .env.example .env
+   ```
 
-This is scaffold only; business logic will be implemented later.
+4. Run database migrations:
+   ```bash
+   pnpm db:migrate
+   ```
 
+5. Start development:
+   ```bash
+   pnpm dev
+   ```
+
+### Infra Scripts
+
+- `./infra/scripts/up-local.sh` - Start local Docker stack
+- `./infra/scripts/down-local.sh` - Stop local Docker stack
+- `./infra/scripts/reset-local.sh` - Reset local data
+
+## Project Structure
+
+- `apps/web` - Next.js web app
+- `apps/worker` - Background job worker
+- `packages/db` - Prisma schema and client
+- `packages/modules/*` - Domain modules
+- `packages/ai-gateway` - AI provider abstraction
+- `packages/events` - Event outbox and publishers
+- `packages/shared` - Shared types, utils, validators
+- `packages/config` - Env, feature flags, security

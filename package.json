@@ -6,9 +6,17 @@
     "dev": "turbo run dev --parallel",
     "build": "turbo run build --parallel",
     "lint": "turbo run lint --parallel",
-    "test": "turbo run test --parallel"
+    "test": "turbo run test --parallel",
+    "db:generate": "pnpm --filter @kodnest/db exec prisma generate",
+    "db:migrate": "pnpm --filter @kodnest/db exec prisma migrate dev",
+    "docker:up": "docker-compose -f docker-compose.local.yml up -d",
+    "docker:down": "docker-compose -f docker-compose.local.yml down"
   },
   "devDependencies": {
     "turbo": "^2.0.0"
+  },
+  "packageManager": "pnpm@9.0.0",
+  "engines": {
+    "node": ">=20"
   }
 }

@@ -1,0 +1,2 @@
+-- Placeholder init script for Postgres
+-- Add custom init logic as needed
